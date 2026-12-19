@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Watch and label the failures</title>
+<style>
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:980px;margin:32px auto;padding:0 20px;color:#14302f;background:#f5f9f8}
+h1{font-size:26px;margin:0 0 4px} .sub{color:#4c6664;margin:0 0 20px}
+.how{background:#fff;border:1px solid #c9dad7;border-radius:10px;padding:14px 18px;margin-bottom:20px;line-height:1.5}
+.card{background:#fff;border:1px solid #c9dad7;border-left:6px solid #0b7a6b;border-radius:10px;padding:16px 20px;margin-bottom:16px}
+.card.done{border-left-color:#8bd3c1;background:#f1faf7}
+.q{font-size:19px;font-weight:600;margin:4px 0 10px}
+.meta{font-size:13px;color:#4c6664;margin-bottom:10px}
+.links a{display:inline-block;margin:0 8px 8px 0;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+a.pred{background:#fde8e4;color:#9b2c1e;border:1px solid #f1b9b0}
+a.true{background:#ddf3ee;color:#0b7a6b;border:1px solid #a9dccf}
+select,input[type=text]{font-size:14px;padding:7px 9px;border:1px solid #b6cbc7;border-radius:7px}
+input[type=text]{width:360px}
+.bar{position:sticky;top:0;background:#f5f9f8;padding:10px 0;display:flex;gap:16px;align-items:center;z-index:2;border-bottom:1px solid #c9dad7;margin-bottom:16px}
+button{background:#0b7a6b;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;font-size:14px;cursor:pointer}
+</style></head><body>
+<h1>Watch and label the failures</h1>
+<p class="sub">20 queries where the system's top result was wrong.</p>
+<div class="how"><b>For each one:</b> (1) click the red button and watch the window my system returned. Is the action in the query happening? (2) click the green button(s) and watch the true moment. (3) pick the label that fits best. If the video no longer plays, pick "Video unavailable" and move on. Labels: <b>wrong action, same objects</b> (e.g. eating instead of making); <b>right action, wrong time</b> (the action happens elsewhere); <b>wrong person</b>; <b>right action, window too short or long</b> (the place is right, the edges are off).</div>
+<div class="bar"><span id="progress"></span><button onclick="download()">Download labeled CSV</button></div>
+<div id="list"></div>
+<script>
+var DATA = [{"qid": "5552", "query": "People walk down a manicured sidewalk.", "video": "FYhdTvyavoU_60.0_210.0", "yt": "FYhdTvyavoU", "base": 60.0, "pred": [96.0, 106.0], "truth": [[84.0, 96.0], [102.0, 110.0]], "iou": "0.29", "auto": "overlaps, shifted", "label": "", "notes": ""}, {"qid": "1155", "query": "Video of a car in travel.", "video": "_t21xx94wZw_60.0_210.0", "yt": "_t21xx94wZw", "base": 60.0, "pred": [26.0, 46.0], "truth": [[10.0, 14.0], [28.0, 32.0], [34.0, 54.0], [74.0, 80.0]], "iou": "0.43", "auto": "overlaps, shifted", "label": "", "notes": ""}, {"qid": "3275", "query": "Videographer goes to a restaurant and orders drinks and food.", "video": "M0aeShHuNvg_210.0_360.0", "yt": "M0aeShHuNvg", "base": 210.0, "pred": [70.0, 90.0], "truth": [[36.0, 38.0], [82.0, 110.0]], "iou": "0.20", "auto": "overlaps, shifted", "label": "", "notes": ""}, {"qid": "228", "query": "Man saws trunks of bamboo.", "video": "xUeRLu1o0v4_60.0_210.0", "yt": "xUeRLu1o0v4", "base": 60.0, "pred": [82.0, 102.0], "truth": [[88.0, 92.0], [94.0, 108.0], [120.0, 124.0]], "iou": "0.31", "auto": "overlaps, shifted", "label": "", "notes": ""}, {"qid": "1938", "query": "Places to visit in Oban ,Scotland", "video": "DDiq5C34KL4_360.0_510.0", "yt": "DDiq5C34KL4", "base": 360.0, "pred": [26.0, 36.0], "truth": [[2.0, 4.0], [14.0, 16.0], [18.0, 20.0], [22.0, 26.0], [28.0, 30.0], [32.0, 34.0], [38.0, 44.0], [46.0, 48.0], [52.0, 58.0], [60.0, 64.0], [66.0, 68.0], [70.0, 72.0], [74.0, 76.0], [80.0, 82.0], [92.0, 94.0], [96.0, 98.0], [100.0, 102.0], [104.0, 106.0], [116.0, 118.0], [120.0, 122.0], [126.0, 128.0], [130.0, 132.0], [134.0, 136.0], [138.0, 140.0], [142.0, 148.0]], "iou": "0.20", "auto": "overlaps, too long", "label": "", "notes": ""}, {"qid": "1872", "query": "Some friends have a birthday meal together around a large table at a restaurant.", "video": "zVwsEVwS8Kw_210.0_360.0", "yt": "zVwsEVwS8Kw", "base": 210.0, "pred": [140.0, 150.0], "truth": [[122.0, 132.0], [134.0, 144.0], [146.0, 150.0]], "iou": "0.40", "auto": "overlaps, too long", "label": "", "notes": ""}, {"qid": "3793", "query": "People many kids of foods in a airport.", "video": "Nhelnhenn1w_210.0_360.0", "yt": "Nhelnhenn1w", "base": 210.0, "pred": [88.0, 98.0], "truth": [[82.0, 86.0], [90.0, 94.0], [96.0, 106.0], [124.0, 150.0]], "iou": "0.40", "auto": "overlaps, too long", "label": "", "notes": ""}, {"qid": "2658", "query": "A group of people stand around a table and take turns running their hands around the base of a mound of dirt on the table.", "video": "PS5rtWdxn3A_210.0_360.0", "yt": "PS5rtWdxn3A", "base": 210.0, "pred": [132.0, 142.0], "truth": [[90.0, 102.0], [104.0, 114.0], [118.0, 136.0], [138.0, 142.0], [144.0, 150.0]], "iou": "0.40", "auto": "overlaps, too long", "label": "", "notes": ""}, {"qid": "6565", "query": "A woman in a white shirt opens a case of lipstick and displays it.", "video": "av5DZl8MvcQ_360.0_510.0", "yt": "av5DZl8MvcQ", "base": 360.0, "pred": [96.0, 106.0], "truth": [[60.0, 118.0]], "iou": "0.17", "auto": "overlaps, too short", "label": "", "notes": ""}, {"qid": "6308", "query": "A man is walking up a mountain and recording the way up there.", "video": "hWr2e0vQaLA_360.0_510.0", "yt": "hWr2e0vQaLA", "base": 360.0, "pred": [58.0, 68.0], "truth": [[0.0, 150.0]], "iou": "0.07", "auto": "overlaps, too short", "label": "", "notes": ""}, {"qid": "2875", "query": "A video blogger talking and eating", "video": "-_s0sXOfS3w_360.0_510.0", "yt": "-_s0sXOfS3w", "base": 360.0, "pred": [52.0, 62.0], "truth": [[0.0, 62.0]], "iou": "0.16", "auto": "overlaps, too short", "label": "", "notes": ""}, {"qid": "4116", "query": "A soccer team is on the field practicing with different colored jerseys on.", "video": "Upou7XP_KoM_210.0_360.0", "yt": "Upou7XP_KoM", "base": 210.0, "pred": [88.0, 98.0], "truth": [[84.0, 128.0]], "iou": "0.23", "auto": "overlaps, too short", "label": "", "notes": ""}, {"qid": "1054", "query": "Man talks to the camera from the plane window.", "video": "dsmZngVgytA_60.0_210.0", "yt": "dsmZngVgytA", "base": 60.0, "pred": [106.0, 126.0], "truth": [[72.0, 76.0], [80.0, 82.0], [86.0, 98.0], [100.0, 104.0]], "iou": "0.00", "auto": "wrong time, repeated action", "label": "", "notes": ""}, {"qid": "9214", "query": "Weather reporter reports about winter storm", "video": "0lbehz52PFU_60.0_210.0", "yt": "0lbehz52PFU", "base": 60.0, "pred": [8.0, 18.0], "truth": [[102.0, 136.0], [138.0, 148.0]], "iou": "0.00", "auto": "wrong time, repeated action", "label": "", "notes": ""}, {"qid": "5864", "query": "Woman points to everything on a table.", "video": "FlIZP8D0_gQ_210.0_360.0", "yt": "FlIZP8D0_gQ", "base": 210.0, "pred": [38.0, 48.0], "truth": [[60.0, 78.0], [80.0, 86.0]], "iou": "0.00", "auto": "wrong time, repeated action", "label": "", "notes": ""}, {"qid": "328", "query": "Woman carries plate in her hand.", "video": "qaDShOiRe-0_360.0_510.0", "yt": "qaDShOiRe-0", "base": 360.0, "pred": [26.0, 36.0], "truth": [[86.0, 90.0], [94.0, 140.0], [146.0, 148.0]], "iou": "0.00", "auto": "wrong time, repeated action", "label": "", "notes": ""}, {"qid": "4543", "query": "A woman walks along a street talking to the camera before meeting up with her friends.", "video": "4IYQN95j6ok_210.0_360.0", "yt": "4IYQN95j6ok", "base": 210.0, "pred": [126.0, 136.0], "truth": [[0.0, 32.0]], "iou": "0.00", "auto": "wrong time, single moment", "label": "", "notes": ""}, {"qid": "2323", "query": "A girl's day routine on a Saturday", "video": "yeCaAL4uM-U_60.0_210.0", "yt": "yeCaAL4uM-U", "base": 60.0, "pred": [110.0, 120.0], "truth": [[124.0, 150.0]], "iou": "0.00", "auto": "wrong time, single moment", "label": "", "notes": ""}, {"qid": "2160", "query": "A couple chilling on a beach sand", "video": "2X46BBkcCeY_360.0_510.0", "yt": "2X46BBkcCeY", "base": 360.0, "pred": [8.0, 18.0], "truth": [[28.0, 56.0]], "iou": "0.00", "auto": "wrong time, single moment", "label": "", "notes": ""}, {"qid": "436", "query": "Teen girl stands in front of a glass building.", "video": "-gNwItPwMhM_60.0_210.0", "yt": "-gNwItPwMhM", "base": 60.0, "pred": [72.0, 82.0], "truth": [[124.0, 140.0]], "iou": "0.00", "auto": "wrong time, single moment", "label": "", "notes": ""}], HEADER = ["qid", "query", "video", "predicted_window_s", "true_windows_s", "iou", "auto_category", "your_category (wrong action same objects / right action wrong time / wrong person / other)", "notes"];
+var LABELS = ["", "Wrong action, same objects", "Right action, wrong time", "Wrong person",
+  "Right action, window too short or long", "Video unavailable", "Other"];
+function link(d, w, cls, text){
+  var t = Math.max(0, Math.floor(d.base + w[0]));
+  return '<a class="'+cls+'" target="_blank" href="https://www.youtube.com/watch?v='+d.yt+'&t='+t+'s">'+text+'</a>';
+}
+function load(){ try { return JSON.parse(localStorage.getItem("vms_labels")||"{}"); } catch(e){ return {}; } }
+function save(s){ try { localStorage.setItem("vms_labels", JSON.stringify(s)); } catch(e){} }
+var state = load();
+function render(){
+  var html = "", done = 0;
+  DATA.forEach(function(d, i){
+    var s = state[d.qid] || {label: d.label, notes: d.notes};
+    if (s.label) done++;
+    var links = "";
+    if (d.pred) links += link(d, d.pred, "pred", "Watch returned window ("+d.pred[0]+"–"+d.pred[1]+" s)");
+    d.truth.slice(0,3).forEach(function(w, k){ links += link(d, w, "true", "Watch true moment"+(d.truth.length>1?" "+(k+1):"")+" ("+w[0]+"–"+w[1]+" s)"); });
+    var opts = LABELS.map(function(l){ return '<option value="'+l+'"'+(l===s.label?" selected":"")+'>'+(l||"Choose a label…")+'</option>'; }).join("");
+    html += '<div class="card'+(s.label?" done":"")+'"><div class="meta">#'+(i+1)+' · auto type: '+d.auto+' · overlap with truth '+d.iou+'</div>'
+      + '<div class="q">“'+d.query.replace(/</g,"&lt;")+'”</div><div class="links">'+links+'</div>'
+      + '<select onchange="setLabel(\''+d.qid+'\', this.value)">'+opts+'</select> '
+      + '<input type="text" placeholder="notes (optional)" value="'+(s.notes||"").replace(/"/g,"&quot;")+'" onchange="setNotes(\''+d.qid+'\', this.value)"></div>';
+  });
+  document.getElementById("list").innerHTML = html;
+  document.getElementById("progress").textContent = done + " of " + DATA.length + " labeled";
+}
+function get(q){ var d = DATA.filter(function(x){return x.qid===q;})[0]; return state[q] || (state[q] = {label: d.label, notes: d.notes}); }
+function setLabel(q, v){ get(q).label = v; save(state); render(); }
+function setNotes(q, v){ get(q).notes = v; save(state); }
+function csvCell(v){ v = String(v==null?"":v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+function download(){
+  var lines = [HEADER.map(csvCell).join(",")];
+  DATA.forEach(function(d){
+    var s = state[d.qid] || {label:"", notes:""};
+    lines.push([d.qid, d.query, d.video, d.pred ? d.pred[0]+"-"+d.pred[1] : "",
+      d.truth.map(function(w){return w[0]+"-"+w[1];}).join("; "), d.iou, d.auto, s.label, s.notes].map(csvCell).join(","));
+  });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type:"text/csv"}));
+  a.download = "errors_reranker_20_labeled.csv"; a.click();
+}
+render();
+</script></body></html>

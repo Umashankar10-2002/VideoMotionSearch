@@ -1,0 +1,212 @@
+[
+ {
+  "pair": "2",
+  "object": "phone",
+  "a": "A woman holds up her phone near her face with fluffing her hair with her hand.",
+  "b": "After setting down her drink, the driver of the car picks up her phone to turn on some music.",
+  "a_base": false,
+  "a_parts": false,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "3",
+  "object": "clothe",
+  "a": "Woman loads clothes into a suitcase.",
+  "b": "Woman folds clothes while talking.",
+  "a_base": true,
+  "a_parts": false,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "7",
+  "object": "makeup",
+  "a": "A woman in a white jacket is applying makeup while talking to. A camera and then she eats.",
+  "b": "Woman picks up makeup from the floor.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "8",
+  "object": "headphone",
+  "a": "Man wears headphones around his neck while on the bus with his friend.",
+  "b": "A young Asian couple sharing wired earplug headphones",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "9",
+  "object": "coffee",
+  "a": "Woman are drinking coffee together.",
+  "b": "A woman in red is preparing an ice coffee in a tall glass.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "10",
+  "object": "blanket",
+  "a": "Man is wearing a yellow blanket around himself.",
+  "b": "A woman in black is folding white blankets and sheets.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "11",
+  "object": "dish",
+  "a": "Chef sets a dish on fire.",
+  "b": "A lady is handing the noodle dishes to the guests.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "12",
+  "object": "package",
+  "a": "Unboxing a package of energy drink",
+  "b": "Young girl holds packages of animal crackers before putting them in a box.",
+  "a_base": false,
+  "a_parts": false,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "14",
+  "object": "face",
+  "a": "Woman wipes her face with a brush.",
+  "b": "Teen girl pats her face with a green sponge.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": false
+ },
+ {
+  "pair": "21",
+  "object": "plate",
+  "a": "Woman carries plate in her hand.",
+  "b": "Two women smash plates during an evening dinner entertainment event.",
+  "a_base": false,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "22",
+  "object": "bowl",
+  "a": "The woman is preparing a bowl of cereal, honey and bananas.",
+  "b": "Woman holds a bowl of nuts in her hand.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": false,
+  "b_parts": true
+ },
+ {
+  "pair": "25",
+  "object": "road",
+  "a": "Man with backpacks walks down a dirt road.",
+  "b": "A family drives down the road together talking about the sights along the way.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "29",
+  "object": "bottle",
+  "a": "a woman drinks a bottle of water",
+  "b": "Woman holds up a green bottle.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": false,
+  "b_parts": false
+ },
+ {
+  "pair": "30",
+  "object": "food",
+  "a": "Asian woman eats food on the train.",
+  "b": "Man is unloading food to the cashier.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "32",
+  "object": "head",
+  "a": "Man leans his head out a truck window.",
+  "b": "An Asian woman touching her head while talking",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "33",
+  "object": "book",
+  "a": "Woman holds up a book lying in bed.",
+  "b": "Woman is reading a book.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": false,
+  "b_parts": false
+ },
+ {
+  "pair": "34",
+  "object": "trip",
+  "a": "A woman recording her trip to the shopping festival.",
+  "b": "A woman with black top and pink hair is describing her trip.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "36",
+  "object": "baby",
+  "a": "Daddy with white top is feeding baby from a bowl",
+  "b": "Woman carries a baby while walking.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "37",
+  "object": "hair",
+  "a": "Indian man touching his hair and head while his friend record a selfie video",
+  "b": "A hair stylist cuts a little boys hair while he looks at a personal device.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": true,
+  "b_parts": true
+ },
+ {
+  "pair": "38",
+  "object": "cup",
+  "a": "Woman opens a cup of noodles and puts in water.",
+  "b": "Woman holds a cup of coffee.",
+  "a_base": true,
+  "a_parts": true,
+  "b_base": false,
+  "b_parts": false
+ },
+ {
+  "pair": "41",
+  "object": "horse",
+  "a": "Woman in a black coat grooms a horse",
+  "b": "Jockey rides a black horse around a stable.",
+  "a_base": true,
+  "a_parts": false,
+  "b_base": true,
+  "b_parts": true
+ }
+]
